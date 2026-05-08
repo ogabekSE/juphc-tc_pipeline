@@ -1,0 +1,27 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: npminstall
+spec:
+  steps:
+    - name: npm-install
+      image: node:16
+      script: |
+        npm install
+  workspaces:
+    - name: source
+
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: jasmine
+spec:
+  steps:
+    - name: jasmine-tests
+      image: node:16
+      script: |
+        npm install
+        npx jasmine
+  workspaces:
+    - name: source
